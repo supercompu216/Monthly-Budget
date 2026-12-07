@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monthly Budget Tracker FY 2026 – 2027</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#eaf4ff;--card:#fff;--text:#14304f;--h1:#1d4ed8;--h2:#2563eb;--line:#00000018;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b2d;--card:#18273d;--text:#e6eefc;--line:#ffffff22}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;transition:.3s}
+header{background:linear-gradient(90deg,var(--h1),var(--h2));color:#fff;border-radius:12px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(18px,3vw,32px);letter-spacing:.5px;text-transform:uppercase;outline:none}
+.tag{font-style:italic;opacity:.9;outline:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:7px 12px;font-weight:600}
+.tb{background:#ffffff2e;color:#fff}.tb:hover{background:#ffffff4d}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:12px;margin-top:12px}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}
+.p{background:var(--card);border:1.5px solid color-mix(in srgb,var(--c,#888) 45%,transparent);border-radius:12px;padding:10px;overflow:hidden;background-image:linear-gradient(color-mix(in srgb,var(--c,#888) 10%,transparent),color-mix(in srgb,var(--c,#888) 10%,transparent))}
+.p h2{margin:0 0 8px;font-size:18px;color:var(--c)}
+.s5{grid-column:span 5}.s3{grid-column:span 3}.s4{grid-column:span 4}.s2{grid-column:span 2}
+.s6{grid-column:span 6}.s7{grid-column:span 7}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right}
+input,select{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 5px;width:100%;min-width:0}
+input:hover,input:focus,select:hover{border-color:var(--c,#888);background:color-mix(in srgb,var(--card) 80%,transparent);outline:none}
+input.n{text-align:right;width:76px}
+select{width:auto;font-weight:600;color:#fff;background:var(--sc);padding:3px 6px}
+select option{color:#000;background:#fff}
+.x{background:none;color:#e11d48;padding:0 6px;font-size:16px}
+.add{background:var(--c);color:#fff;margin-top:8px;width:100%}
+.net td{background:var(--h2);color:#fff;font-weight:700;border:0}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;min-width:40px}.bar i{display:block;height:100%;background:var(--c)}
+.cv{position:relative;height:230px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:3px 0}
+.meta input{font-weight:700}
+.list{max-height:260px;overflow:auto}.fw{display:flex;align-items:center;gap:2px}.eb{background:none;color:var(--c,#2563eb);padding:0 4px;font-size:15px;opacity:.75}.eb:hover{opacity:1}input[readonly],input[readonly]:hover,input[readonly]:focus{border-color:transparent;background:transparent;cursor:default}select:disabled{opacity:1;appearance:none;-webkit-appearance:none;cursor:default}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.p{grid-column:span 1!important}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+ <h1 id="title" spellcheck="false">Monthly Budget Tracker FY 2026 – 2027</h1><button class="tb" title="Edit title" onclick="te('title')">✎</button>
+ <span class="tag" id="tag" spellcheck="false">Plan Today for a Better Tomorrow</span><button class="tb" title="Edit tagline" onclick="te('tag')">✎</button>
+ <div class="tools">
+  <button class="tb" onclick="nextTheme()">🎨 Switch Colors: <span id="tn"></span></button>
+  <button class="tb" onclick="toggleCur()">💱 <span id="cl"></span></button>
+  <button class="tb" onclick="exportCSV()">⬇ Export CSV</button>
+  <button class="tb" onclick="resetAll()">↺ Reset</button>
+ </div>
+</header>
+<div class="grid" id="g"></div>
+<style>#vf{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;font-size:24px;background:var(--h2);color:#fff;box-shadow:0 4px 14px #0004;z-index:20}#vp{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));background:var(--card);color:var(--text);border:2px solid var(--h2);border-radius:14px;padding:12px;z-index:20;box-shadow:0 8px 24px #0004;display:flex;flex-direction:column;gap:8px}#vp[hidden]{display:none}#vp .vh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}#vp .vh button{background:none;color:var(--text);padding:0 6px}#vSpk{width:auto}#vm{background:var(--h2);color:#fff;padding:10px}.vr{display:flex;gap:6px}.vr input{border:1px solid var(--line);flex:1}.vr button{background:var(--h2);color:#fff}#vo{font-size:14px;min-height:40px;padding:8px;border-radius:8px;background:color-mix(in srgb,var(--h2) 10%,transparent)}#vp small{opacity:.75;line-height:1.4}</style>
+<button id="vf" title="Voice assistant" onclick="vTog()">🎤</button>
+<div id="vp" hidden><div class="vh"><b>🎙️ Voice Assistant</b><label><input type="checkbox" id="vSpk" checked> Speak replies</label><button onclick="vTog()">✕</button></div><button id="vm" onclick="vListen()">🎤 Tap to speak</button><div class="vr"><input id="vi" placeholder="Or type a command…"><button onclick="vSend()">Send</button></div><div id="vo">Say a command, e.g. “add expense rent 500 in insurance”.</div><small>Try: set education goal to 300 • how much did I spend on food • what is my balance • delete Blinkit • switch to rupees • change colors • export CSV</small></div>
+<script>
+const CATS={Education:{c:'#7c3aed',i:'🎓'},Savings:{c:'#22a33a',i:'🐷'},Insurance:{c:'#2563eb',i:'🛡️'},'Food & Groceries':{c:'#f59e0b',i:'🧺'}};
+const THEMES=[
+ {n:'Ocean',bg:'#eaf4ff',card:'#ffffff',text:'#14304f',h1:'#1d4ed8',h2:'#2563eb'},
+ {n:'Sunset',bg:'#fff3ea',card:'#fffdfb',text:'#4a2312',h1:'#ea580c',h2:'#db2777'},
+ {n:'Forest',bg:'#eaf7ee',card:'#fbfffc',text:'#14391f',h1:'#15803d',h2:'#0d9488'},
+ {n:'Royal',bg:'#f3edff',card:'#fdfbff',text:'#2b1659',h1:'#6d28d9',h2:'#a21caf'},
+ {n:'Midnight',bg:'#0b1220',card:'#16213a',text:'#e6eefc',h1:'#0f172a',h2:'#334155'},
+ {n:'Mono',bg:'#f1f1f1',card:'#ffffff',text:'#222',h1:'#222',h2:'#555'}];
+const DEF=()=>({t:0,inc:{goal:2000,items:[{n:'Paycheck',a:800}]},goals:{Expenses:1000,Education:200,Savings:400,Insurance:300,'Food & Groceries':150},
+ exp:[{n:'College Fees',a:100,c:'Education'},{n:'Coaching Center',a:40,c:'Education'},{n:'Library Fee',a:5,c:'Education'},{n:'Emergency Fund',a:100,c:'Savings'},{n:'Retirement Savings',a:100,c:'Savings'},{n:'LIC Premium',a:100,c:'Insurance'},{n:'HDFC Life Insurance',a:80,c:'Insurance'},{n:'Star Health Insurance',a:50,c:'Insurance'},{n:'BigBasket',a:30,c:'Food & Groceries'},{n:'Blinkit',a:25,c:'Food & Groceries'}]});
+let S;try{S=JSON.parse(localStorage.getItem('bt26'))}catch(e){}if(!S)S=DEF();
+const sym=()=>S&&S.cur=='PKR'?'Rs ':'$';const $=n=>sym()+(+n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const sum=a=>a.reduce((s,x)=>s+(+x.a||0),0);
+const pct=(a,g)=>g?(a/g*100).toFixed(2)+'%':'—';
+function save(){try{localStorage.setItem('bt26',JSON.stringify(S))}catch(e){}}
+function applyTheme(){const t=THEMES[S.t],r=document.documentElement.style;['bg','card','text','h1','h2'].forEach(k=>r.setProperty('--'+k,t[k]));
+ document.documentElement.setAttribute('data-theme',t.n=='Midnight'?'dark':'light');document.getElementById('tn').textContent=t.n;
+ if(t.n=='Midnight'){document.documentElement.style.setProperty('--line','#ffffff22')}else r.removeProperty('--line');
+ Chart.defaults.color=t.text}
+function nextTheme(){S.t=(S.t+1)%THEMES.length;applyTheme();render()}
+function toggleCur(){S.cur=S.cur=='PKR'?'USD':'PKR';render()}
+function upd(l,i,k,v){const o=l=='exp'?S.exp[i]:S.inc.items[i];o[k]=k=='a'?Math.max(0,+v||0):v;render()}
+function goal(k,v){v=Math.max(0,+v||0);k=='Income'?S.inc.goal=v:S.goals[k]=v;render()}
+function del(l,i){(l=='exp'?S.exp:S.inc.items).splice(i,1);render()}
+function addI(c){c=='Income'?S.inc.items.push({n:'New income',a:0}):S.exp.push({n:'New item',a:0,c:c||'Education'});render()}
+function resetAll(){if(confirm('Reset all data to defaults?')){S=DEF();applyTheme();render()}}
+async function exportCSV(){const rows=[['Type','Name','Category','Amount ('+(S.cur=='PKR'?'PKR':'USD')+')']];S.inc.items.forEach(x=>rows.push(['Income',x.n,'',x.a]));S.exp.forEach(x=>rows.push(['Expense',x.n,x.c,x.a]));
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n');try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:'budget-FY2026-27.csv',data:csv});return}}catch(e){if(e&&e.code=='declined')return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='budget.csv';a.click()}
+function rowsFor(list,tag,items){return items.map(({x,i})=>`<tr><td><input value="${esc(x.n)}" onchange="upd('${tag}',${i},'n',this.value)"></td><td class="r"><input class="n" type="number" min="0" step="0.01" value="${x.a}" onchange="upd('${tag}',${i},'a',this.value)"></td><td style="width:26px"><button class="x" title="Delete" onclick="del('${tag}',${i})">✕</button></td></tr>`).join('')}
+function panel(name,icon,color,cls,goalKey,actual,items,tag,addKey){
+ return `<section class="p ${cls}" style="--c:${color}"><h2>${icon} ${name}</h2>
+ <div class="meta"><span>Goal</span><input class="n" type="number" min="0" value="${goalKey=='Income'?S.inc.goal:S.goals[goalKey]}" onchange="goal('${goalKey}',this.value)"></div>
+ <div class="meta"><span>Actual</span><span>${$(actual)}</span></div>
+ <div class="bar" style="--c:${color}"><i style="width:${Math.min(100,(goalKey=='Income'?S.inc.goal:S.goals[goalKey])?actual/(goalKey=='Income'?S.inc.goal:S.goals[goalKey])*100:0)}%"></i></div>
+ <div class="list"><table>${rowsFor(0,tag,items)}</table></div><button class="add" onclick="addI('${addKey}')">＋ Add</button></section>`}
+let donut,bars;
+function render(){
+ const cn=Object.keys(CATS),inc=sum(S.inc.items),exp=sum(S.exp),ca={};cn.forEach(c=>ca[c]=sum(S.exp.filter(x=>x.c==c)));
+ const sumRows=[['💵','Income',inc,S.inc.goal,'#22a33a'],['👛','Expenses',exp,S.goals.Expenses,'#e11d48'],...cn.map(c=>[CATS[c].i,c,ca[c],S.goals[c],CATS[c].c])];
+ let h=`<section class="p c7" style="--c:var(--h2)"><h2>📋 Summary</h2><table><tr><th>Category</th><th class="r">Actual</th><th class="r">Goal</th><th class="r">%</th></tr>
+ ${sumRows.map(r=>`<tr style="background:color-mix(in srgb,${r[4]} 12%,transparent)"><td>${r[0]} ${r[1]}</td><td class="r">${$(r[2])}</td><td class="r">${$(r[3])}</td><td class="r">${pct(r[2],r[3])}</td></tr>`).join('')}
+ <tr class="net"><td colspan="1">Net Total</td><td class="r" style="${inc-exp<0?'color:#fecaca':''}">${$(inc-exp)}</td><td></td><td></td></tr></table></section>
+ <section class="p c4" style="--c:var(--h2)"><h2>🥧 Expenses</h2><div class="cv"><canvas id="d"></canvas></div></section>
+ <section class="p c5" style="--c:var(--h2)"><h2>📈 Actual vs Goal</h2><div class="cv"><canvas id="b"></canvas></div></section>`;
+ const cp=(c,w)=>panel(c,CATS[c].i,CATS[c].c,w,c,ca[c],S.exp.map((x,i)=>({x,i})).filter(o=>o.x.c==c),'exp',c);h+=cp('Insurance','c4');
+ h+=panel('Income','💰','#2563eb','c3','Income',inc,S.inc.items.map((x,i)=>({x,i})),'inc','Income');
+ h+=`<section class="p c5" style="--c:#e11d48"><h2>👛 Expense</h2>
+ <div class="meta"><span>Goal</span><input class="n" type="number" min="0" value="${S.goals.Expenses}" onchange="goal('Expenses',this.value)"></div>
+ <div class="meta"><span>Actual</span><span>${$(exp)}</span></div>
+ <div class="list"><table>${S.exp.map((x,i)=>`<tr><td><input value="${esc(x.n)}" onchange="upd('exp',${i},'n',this.value)"></td><td class="r"><input class="n" type="number" min="0" step="0.01" value="${x.a}" onchange="upd('exp',${i},'a',this.value)"></td><td><select style="--sc:${CATS[x.c].c}" onchange="upd('exp',${i},'c',this.value)">${cn.map(c=>`<option ${c==x.c?'selected':''}>${c}</option>`).join('')}</select></td><td style="width:26px"><button class="x" onclick="del('exp',${i})">✕</button></td></tr>`).join('')}</table></div>
+ <button class="add" onclick="addI()">＋ Add expense</button></section>`;
+ 
+ h+=cp('Education','c4')+cp('Savings','c4')+cp('Food & Groceries','c4');
+ const keep=document.activeElement;g.innerHTML=h;
+ const tot=cn.reduce((s,c)=>s+ca[c],0)||1;
+ if(donut)donut.destroy();if(bars)bars.destroy();
+ donut=new Chart(d,{type:'doughnut',data:{labels:cn,datasets:[{data:cn.map(c=>ca[c]),backgroundColor:cn.map(c=>CATS[c].c),borderWidth:2}]},options:{maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${$(c.raw)} (${(c.raw/tot*100).toFixed(1)}%)`}}}}});
+ const L=['Income','Expenses',...cn];
+ bars=new Chart(b,{type:'bar',data:{labels:L.map(l=>l=='Food & Groceries'?'Food':l),datasets:[{label:'Actual',data:sumRows.map(r=>r[2]),backgroundColor:'#4caf50'},{label:'Goal',data:sumRows.map(r=>r[3]),backgroundColor:'#2f80ed'}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10}}},scales:{y:{ticks:{callback:v=>sym()+v}},x:{ticks:{font:{size:9}}}}}});
+ save()}
+function te(id){const e=document.getElementById(id);e.contentEditable=true;e.focus();getSelection().selectAllChildren(e);e.onblur=()=>{e.contentEditable=false};e.onkeydown=ev=>{if(ev.key=='Enter'){ev.preventDefault();e.blur()}}}
+function decorate(){document.querySelectorAll('#g input,#g select').forEach(el=>{const sel=el.tagName=='SELECT',lock=()=>{sel?el.disabled=true:el.readOnly=true};lock();const w=document.createElement('span');w.className='fw';el.parentNode.insertBefore(w,el);w.appendChild(el);const b=document.createElement('button');b.type='button';b.className='eb';b.title='Edit';b.textContent='✎';b.onclick=()=>{sel?el.disabled=false:el.readOnly=false;el.focus();if(el.select&&!sel)el.select()};w.appendChild(b);el.addEventListener('blur',lock);el.addEventListener('keydown',e=>{if(e.key=='Enter')el.blur()})})}
+const _r=render;render=function(){_r();decorate();document.getElementById('cl').textContent=S.cur=='PKR'?'Switch to US Dollars ($)':'Switch to Pak Rupees (Rs)'};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,lis=false;
+const vE=id=>document.getElementById(id);
+function say(t){vE('vo').textContent=t;try{if(vE('vSpk').checked&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
+function vTog(){const p=vE('vp');p.hidden=!p.hidden}
+function num(s){const m=s.replace(/,/g,'').match(/(\d+(?:\.\d+)?)\s*(k|thousand|hundred|lakh)?\b/);if(!m)return null;let v=+m[1];const u=m[2];if(u=='k'||u=='thousand')v*=1e3;else if(u=='hundred')v*=100;else if(u=='lakh')v*=1e5;return v}
+function catOf(s){return /edu|college|school|tuition/.test(s)?'Education':/sav/.test(s)?'Savings':/insur/.test(s)?'Insurance':/food|grocer/.test(s)?'Food & Groceries':null}
+const nm=s=>s.replace(/(\d[\d,]*(?:\.\d+)?)\s*(k|thousand|hundred|lakh)?\b/g,'').replace(/\b(rupees?|dollars?|rs|worth|amount|of|a|an|the)\b/g,'').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase());
+function cmd(raw){const t=raw.toLowerCase().replace(/[.?!]/g,'').trim();vE('vo').textContent='“'+raw+'”';
+ const inc=sum(S.inc.items),exp=sum(S.exp),ca=c=>sum(S.exp.filter(x=>x.c==c));let m;
+ if(m=t.match(/add (?:an? )?(income|expense)\s*(.*)/)){const isI=m[1]=='income',parts=m[2].split(/\b(?:in|under|to|category)\b/),amt=num(parts[0]),name=nm(parts[0]);
+  if(amt==null)return say('I need an amount, for example: add '+m[1]+' rent 500'+(isI?'':' in insurance'));
+  if(isI){S.inc.items.push({n:name||'Income',a:amt});render();return say('Added income '+(name||'')+' '+$(amt))}
+  const c=catOf(parts.slice(1).join(' ')||parts[0]);if(!c)return say('Which category? Education, Savings, Insurance or Food.');
+  S.exp.push({n:name||'Expense',a:amt,c});render();return say('Added '+(name||'expense')+' '+$(amt)+' to '+c)}
+ if(/(set|change|update)/.test(t)&&/goal/.test(t)){const a=num(t);if(a==null)return say('Tell me the amount, for example: set education goal to 300');const k=/income/.test(t)?'Income':catOf(t)||(/expense/.test(t)?'Expenses':null);if(!k)return say('Which goal? Income, expenses, education, savings, insurance or food.');goal(k,a);return say(k+' goal is now '+$(a))}
+ if(m=t.match(/(?:delete|remove)\s+(.*)/)){const q=m[1].replace(/\b(the|item|expense|income)\b/g,'').trim();let i=S.exp.findIndex(x=>x.n.toLowerCase().includes(q));if(q&&i>=0){const n=S.exp[i].n;S.exp.splice(i,1);render();return say('Deleted '+n)}i=S.inc.items.findIndex(x=>x.n.toLowerCase().includes(q));if(q&&i>=0){const n=S.inc.items[i].n;S.inc.items.splice(i,1);render();return say('Deleted '+n)}return say('I could not find '+q)}
+ if(/colou?rs?|theme/.test(t)){nextTheme();return say('Switched to the '+THEMES[S.t].n+' theme')}
+ if(/rupee|pkr|\brs\b/.test(t)){S.cur='PKR';render();return say('Now showing Pak Rupees')}
+ if(/dollar|usd/.test(t)){S.cur='USD';render();return say('Now showing US Dollars')}
+ if(/export|download|csv/.test(t)){exportCSV();return say('Exporting your CSV. Please confirm the save.')}
+ if(/reset/.test(t))return say('For safety, please use the Reset button.');
+ if(/balance|net total|\bnet\b|left|remaining/.test(t))return say('Your net total is '+$(inc-exp)+': income '+$(inc)+' minus expenses '+$(exp));
+ if(/income/.test(t))return say('Income is '+$(inc)+' of '+$(S.inc.goal)+' goal, '+pct(inc,S.inc.goal));
+ const c=catOf(t);if(c)return say(c+': '+$(ca(c))+' of '+$(S.goals[c])+' goal, '+pct(ca(c),S.goals[c]));
+ if(/expense|spen[dt]/.test(t))return say('Total expenses are '+$(exp)+' of '+$(S.goals.Expenses)+' goal, '+pct(exp,S.goals.Expenses));
+ if(/summary|overview|status|report/.test(t))return say('Income '+$(inc)+', expenses '+$(exp)+', net '+$(inc-exp)+'. '+Object.keys(CATS).map(c=>c+' '+$(ca(c))).join(', '));
+ say('Try: add expense rent 500 in insurance, set education goal to 300, how much did I spend on food, what is my balance, switch to rupees, change colors, or export.')}
+function vSend(){const i=vE('vi'),t=i.value.trim();if(t){i.value='';cmd(t)}}
+function vListen(){if(!SR)return say('Voice input is not supported in this browser. Type a command instead.');if(lis){rec.stop();return}
+ try{rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.onstart=()=>{lis=true;vE('vm').textContent='🔴 Listening… tap to stop'};rec.onend=()=>{lis=false;vE('vm').textContent='🎤 Tap to speak'};rec.onerror=e=>{say(e.error=='not-allowed'||e.error=='service-not-allowed'?'Microphone access is blocked here. Allow it or type a command.':'Voice error: '+e.error)};rec.onresult=e=>cmd(e.results[0][0].transcript);rec.start()}catch(e){say('Could not start the microphone. Type a command instead.')}}
+vE('vi').addEventListener('keydown',e=>{if(e.key=='Enter')vSend()});
+const g=document.getElementById('g');applyTheme();render();
+</script></body></html>
